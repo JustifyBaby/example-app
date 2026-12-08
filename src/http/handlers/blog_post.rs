@@ -1,5 +1,5 @@
 use laravel::inertia::{self, Page, props};
 
 pub async fn show() -> Page {
-    inertia::render("", props! { laravelVersion => laravel::VERSION })
+    inertia::render("BlogPost", props! {})
 }
