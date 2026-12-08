@@ -15,6 +15,7 @@ pub fn configure() -> ApplicationBuilder {
             ("BCRYPT_ROUNDS", "4"),
             ("BROADCAST_CONNECTION", "discard"),
             ("CACHE_STORE", "memory"),
+            ("CERTIFICATE_BELONG_ORGANIZE_KEY", "test-organization-key"),
             ("FEATURE_STORE", "memory"),
             ("INERTIA_SSR", "false"),
             ("MAIL_MAILER", "log"),
