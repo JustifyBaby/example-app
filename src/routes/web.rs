@@ -3,7 +3,7 @@ use laravel::auth::RedirectIfAuthenticated;
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::{blog_post, index_pg, registrations, sessions, welcome};
+use crate::http::handlers::{blog_post, create_blog_api, index_pg, registrations, sessions, update_blog_api, welcome};
 use crate::http::middleware::require_admin;
 
 pub fn routes(route: &mut Router) {
@@ -22,6 +22,15 @@ pub fn routes(route: &mut Router) {
     route.post("/logout", sessions::destroy).middleware(Authenticate);
     route
         .get("/post", blog_post::show)
+        .middleware((Authenticate, require_admin));
+    route
+        .post("/post-blog", create_blog_api::store)
+        .middleware((Authenticate, require_admin));
+    route
+        .get("/blogs/{blog}/edit", blog_post::edit)
+        .middleware((Authenticate, require_admin));
+    route
+        .put("/blogs/{blog}", update_blog_api::update)
         .middleware((Authenticate, require_admin));
 
     route.fallback(async || laravel::abort(404));

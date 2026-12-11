@@ -17,7 +17,7 @@ pub struct Registration {
     #[validate(required, max_length(255), unique(User::member_code))]
     member_code: String,
     #[validate(required, confirmed)]
-    password: Password,
+    password: Password, // create! で User.password に保存する際に自動でハッシュ化される
     #[validate(required, max_length(255))]
     organization_key: String,
 }

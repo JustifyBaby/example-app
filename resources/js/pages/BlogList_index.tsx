@@ -66,7 +66,9 @@ export default function BlogList_index({ blogs, user }: { blogs: BlogType[]; use
                       <time dateTime={blog.created_at} className="block tracking-wide">
                         {blog.created_at.slice(0, 10).replaceAll("-", ".")}
                       </time>
-                      <p>{blog.author}</p>
+                      <p>著者: {blog.authors.length ? blog.authors.map((author) => author.name).join("、") : (blog.author ?? "未設定")}</p>
+                      {blog.editors.length > 0 && <p>編集: {blog.editors.map((editor) => editor.name).join("、")}</p>}
+                      {blog.updated_by && <p>最終更新: {blog.updated_by}</p>}
                     </div>
                     <div className="min-w-0">
                       <h3 className="break-words text-xl font-semibold leading-relaxed text-stone-900 sm:text-2xl">
@@ -75,6 +77,7 @@ export default function BlogList_index({ blogs, user }: { blogs: BlogType[]; use
                       <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-8 text-stone-600 sm:text-base">
                         {blog.body}
                       </p>
+                      {user?.is_admin && <Link href={`/blogs/${encodeURIComponent(blog.id)}/edit`} className="mt-4 inline-block text-sm text-emerald-700">この記事を編集</Link>}
                     </div>
                   </article>
                 ))}

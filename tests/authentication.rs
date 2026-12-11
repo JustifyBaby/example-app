@@ -37,6 +37,7 @@ async fn registration_creates_a_member_and_signs_them_in(app: Application) -> la
 
     app.assert_database_has("users", json!({ "member_code": "example", "is_admin": false }))
         .await;
+
     Ok(())
 }
 

@@ -1,0 +1,22 @@
+{
+  "users": [
+    {
+      "name": "デバッグユーザー",
+      "member_code": "debug-user",
+      "password": "debug-password"
+    },
+    {
+      "name": "kmr",
+      "member_code": "kmr-xc2397@rozamia.co.jp",
+      "password": "iakp3D7B7EzY7Z3"
+    }
+  ],
+  "blogs": [
+    {
+      "id": "debug-welcome",
+      "title": "はじめまして",
+      "body": "これはデバッグ用のサンプル記事です。",
+      "author": "デバッグユーザー"
+    }
+  ]
+}

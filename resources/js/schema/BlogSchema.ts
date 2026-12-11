@@ -9,7 +9,10 @@ export const BlogSchema = z.object({
   id: z.string(),
   title: z.string(),
   body: z.string(),
-  author: z.string(),
+  author: z.string().nullable(),
+  authors: z.array(z.object({ id: z.number(), name: z.string() })),
+  editors: z.array(z.object({ id: z.number(), name: z.string() })),
   created_at: z.string(),
   updated_at: z.string(),
+  updated_by: z.string().nullable(),
 });
